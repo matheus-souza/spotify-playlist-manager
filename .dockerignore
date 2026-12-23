@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.env
+.git/
+.gitmeta/
+.gitignore
+.venv/
+state/
+runtime/
+data/
+*.db
+*.sqlite3
+*.png
+chromedriver

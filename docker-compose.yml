@@ -1,0 +1,17 @@
+name: spotify-playlist-manager
+
+services:
+  app:
+    build: .
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      # Override relative paths from .env so progress stays in the mounted volume.
+      PLAYLIST_DATABASE_PATH: /app/state/playlist_manager.sqlite3
+    volumes:
+      - ./state:/app/state
+      - ./data:/data:ro
+    command: ["import", "--csv", "/data/tracks.csv"]
+    stdin_open: true
+    tty: true
